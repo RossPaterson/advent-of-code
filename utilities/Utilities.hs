@@ -18,6 +18,11 @@ module Utilities (
     leastBy,
     wordsWith,
     longZipWith,
+    -- * Maximum and minimum
+    maxView,
+    minView,
+    maxViewOn,
+    minViewOn,
     -- * Iteration
     whileJust,
     iterateWhileJust,
@@ -28,6 +33,7 @@ module Utilities (
     compose,
     -- * Searching
     splits,
+    choices,
     choose,
     chooseBetween,
     bsearch,
@@ -142,6 +148,54 @@ longZipWith _ [] ys = ys
 longZipWith _ xs [] = xs
 longZipWith f (x:xs) (y:ys) = f x y:longZipWith f xs ys
 
+-- | The greatest value in the list, and the rest, in their original order.
+-- If more than one element has the greatest value, the first is extracted.
+maxView :: (Ord a) => [a] -> Maybe (a, [a])
+maxView xs = maximumOn fst (choices xs)
+
+-- | The least value in the list, and the rest, in their original order.
+-- If more than one element has the least value, the first is extracted.
+minView :: (Ord a) => [a] -> Maybe (a, [a])
+minView xs = minimumOn fst (choices xs)
+
+-- | The element of the list on which @f@ has the greatest value, and
+-- the rest, in their original order.  If more than one element has the
+-- greatest value, the first is extracted.
+maxViewOn :: (Ord b) => (a -> b) -> [a] -> Maybe (a, [a])
+maxViewOn f xs = maximumOn (f . fst) (choices xs)
+
+-- | The element of the list on which @f@ has the least value, and the
+-- rest, in their original order.  If more than one element has the
+-- least value, the first is extracted.
+minViewOn :: (Ord b) => (a -> b) -> [a] -> Maybe (a, [a])
+minViewOn f xs = minimumOn (f . fst) (choices xs)
+
+-- left-biased maximum, avoiding repeated evaluations of f
+maximumOn :: (Ord b) => (a -> b) -> [a] -> Maybe a
+maximumOn _ [] = Nothing
+maximumOn f (x:xs) = Just (maximumOnAux f (f x) x xs)
+
+maximumOnAux :: (Ord b) => (a -> b) -> b -> a -> [a] -> a
+maximumOnAux _ _ x [] = x
+maximumOnAux f fx x (y:ys)
+  | fx >= fy = maximumOnAux f fx x ys
+  | otherwise = maximumOnAux f fy y ys
+  where
+    fy = f y
+
+-- left-biased minimum, avoiding repeated evaluations of f
+minimumOn :: (Ord b) => (a -> b) -> [a] -> Maybe a
+minimumOn _ [] = Nothing
+minimumOn f (x:xs) = Just (minimumOnAux f (f x) x xs)
+
+minimumOnAux :: (Ord b) => (a -> b) -> b -> a -> [a] -> a
+minimumOnAux _ _ x [] = x
+minimumOnAux f fx x (y:ys)
+  | fx <= fy = minimumOnAux f fx x ys
+  | otherwise = minimumOnAux f fy y ys
+  where
+    fy = f y
+
 -- | Repeatedly apply the function until it doesn't produce a new value
 whileJust :: (a -> Maybe a) -> a -> a
 whileJust f x = maybe x (whileJust f) (f x)
@@ -179,6 +233,10 @@ compose fs x = foldr id x fs
 -- | Ways of splitting a list, earliest first
 splits :: [a] -> [([a], [a])]
 splits xs = zip (inits xs) (tails xs)
+
+-- | Ways of extracting an element from a list
+choices :: [a] -> [(a, [a])]
+choices xs = [(x, front++back) | (front, x:back) <- splits xs]
 
 -- | Possible choices of n elements from a list.  Elements of each list
 -- have the same relative ordering as in the input list.
