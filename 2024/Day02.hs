@@ -48,7 +48,7 @@ safe2 ns = safe ns || any safe (withoutOne ns)
 
 -- ways of removing one element from a list
 withoutOne :: [a] -> [[a]]
-withoutOne xs = [front++back | (front, _:back) <- splits xs]
+withoutOne xs = map snd (choices xs)
 
 tests2 :: [(String, Int)]
 tests2 = [(testInput, 4)]

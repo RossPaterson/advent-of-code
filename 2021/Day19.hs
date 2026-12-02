@@ -67,9 +67,9 @@ initAlignment [] = error "no states"
 -- locate a scanner that operlaps with some of those already done
 locate_one :: PartialAlignment -> [PartialAlignment]
 locate_one (PartialAlignment done todo) =
-    [PartialAlignment (new:done) (front++back) |
+    [PartialAlignment (new:done) rest |
         -- each unlocated scanner
-        (front, Scanner n ps:back) <- splits todo,
+        (Scanner n ps, rest) <- choices todo,
         -- each rotation of the scanner
         rot <- unitRotations,
         let rot_ps = map (apply rot) ps,

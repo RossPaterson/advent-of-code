@@ -49,8 +49,7 @@ connectPair cs (x1, x2) = case pickBy (Set.member x1) cs of
 
 -- Extract the first element of the list satisfying the property, if any
 pickBy :: (a -> Bool) -> [a] -> Maybe (a, [a])
-pickBy p xs =
-    listToMaybe [(x, front++back) | (front, x:back) <- splits xs, p x]
+pickBy p xs = listToMaybe (filter (p . fst) (choices xs))
 
 -- All pairs of distinct points, in order of increasing distance
 pairsByDistance :: [Point3] -> [(Point3, Point3)]

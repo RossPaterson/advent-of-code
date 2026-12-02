@@ -21,8 +21,7 @@ bridges = bridgesFrom 0
 bridgesFrom :: Int -> [Component] -> [[Component]]
 bridgesFrom n comps =
     []:[(x, y):path |
-        (front, e:back) <- splits comps,
-        let rest = front ++ back,
+        (e, rest) <- choices comps,
         (x, y) <- arrangements e,
         x == n,
         path <- bridgesFrom y rest]
