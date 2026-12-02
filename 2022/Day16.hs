@@ -121,11 +121,15 @@ maxFlows flow g time_limit =
 -- of valves.
 solve2 :: Input -> Int
 solve2 vs =
-    maximum [f1 + f2 |
-        (s1, f1):rest <- tails flows, (s2, f2) <- rest, Set.disjoint s1 s2]
+    maximum [f1 + f2 | ((s1, f1), (s2, f2)) <- pick2 flows, Set.disjoint s1 s2]
   where
     time_limit = 26
     flows = maxFlows (flowRates vs) (valveGraph vs) time_limit
+
+-- ways of selecting two elements of the list, with the first preceding
+-- the second
+pick2 :: [a] -> [(a,a)]
+pick2 xs = [(x, y) | x:rest <- tails xs, y <- rest]
 
 tests2 :: [(String, Int)]
 tests2 = [(testInput, 1707)]
