@@ -236,7 +236,13 @@ splits xs = zip (inits xs) (tails xs)
 
 -- | Ways of extracting an element from a list
 choices :: [a] -> [(a, [a])]
-choices xs = [(x, front++back) | (front, x:back) <- splits xs]
+choices xs =
+    [(x, foldl' (flip (:)) back rev_front) |
+        (rev_front, x:back) <- zip (rev_inits xs) (tails xs)]
+
+-- map reverse . inits
+rev_inits :: [a] -> [[a]]
+rev_inits = scanl (flip (:)) []
 
 -- | Possible choices of n elements from a list.  Elements of each list
 -- have the same relative ordering as in the input list.
