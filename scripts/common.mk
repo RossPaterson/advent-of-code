@@ -8,7 +8,7 @@ LIBDIR := ../utilities
 UTILITIES := $(wildcard $(LIBDIR)/*.hs) $(wildcard $(LIBDIR)/*/*.hs)
 PROGS := $(sort $(patsubst %.hs,%,$(wildcard Day??.hs)))
 OUTPUTS := $(sort $(patsubst output/%.txt,%,$(wildcard output/??.txt)))
-COMPILER := /usr/bin/ghc -Wall --make -O -i$(LIBDIR)
+COMPILER := /usr/bin/ghc -Wall --make -O -i$(LIBDIR) -package containers
 
 .DELETE_ON_ERROR:
 
