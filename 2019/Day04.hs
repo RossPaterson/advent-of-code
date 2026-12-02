@@ -24,7 +24,7 @@ inRange (l, h) n = l <= n && n <= h
 
 -- has a pair of equal adjacent values
 hasPair :: Eq a => [a] -> Bool
-hasPair xs = or (zipWith (==) xs (tail xs))
+hasPair xs = or (zipWith (==) xs (drop 1 xs))
 
 -- all non-decreasing lists of n values from [a..b]
 -- The number of lists is the binomial coefficient C^(n+b-a)_n

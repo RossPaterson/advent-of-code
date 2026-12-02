@@ -91,7 +91,7 @@ decodeExpr = do
 getChunkList :: Decoder [Bool]    
 getChunkList = do
     bs <- takeM 5
-    if head bs then (tail bs ++) <$> getChunkList else return (tail bs)
+    if head bs then (drop 1 bs ++) <$> getChunkList else return (drop 1 bs)
 
 totalVersion :: Packet -> Int
 totalVersion (Packet v e) = v + totalVersionExpr e

@@ -66,13 +66,13 @@ plus = zipWith (zipWith (+))
 -- cut edges off a grid
 
 cutLeft :: Grid -> Grid
-cutLeft = map tail
+cutLeft = map (drop 1)
 
 cutRight :: Grid -> Grid
 cutRight = map init
 
 cutTop :: Grid -> Grid
-cutTop = tail
+cutTop = drop 1
 
 cutBottom :: Grid -> Grid
 cutBottom = init

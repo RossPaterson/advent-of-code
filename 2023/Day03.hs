@@ -59,7 +59,7 @@ tests1 = [(testInput, 4361)]
 -- a gear is an asterisk adjacent to exactly two numbers
 gears :: Schematic -> [(Int, Int)]
 gears s =
-    [(head ns, head (tail ns)) |
+    [(head ns, head (drop 1 ns)) |
         star_pos <- [p | (p, c) <- symbols s, c == '*'],
         let ns = [n | (box, n) <- numbers s, inBox star_pos (growBox 1 box)],
         length ns == 2]

@@ -38,7 +38,7 @@ invert m = Map.map Set.elems $ Map.fromListWith Set.union
 
 -- transitive containers of x
 containers :: Ord a => a -> Contents a -> [a]
-containers x rs = concat $ tail $ bfs wrapper [x]
+containers x rs = concat $ drop 1 $ bfs wrapper [x]
   where
     wrapper y = Map.findWithDefault [] y wrapper_map
     wrapper_map = invert (Map.map (map snd) rs)

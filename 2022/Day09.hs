@@ -29,7 +29,7 @@ moveHead p d = p .+. unitVector (fromEnum d)
 
 -- sequence of positions the head moves to
 headPositions :: [Move] -> [Point2]
-headPositions = tail . scanl moveHead zero . concatMap expandMove
+headPositions = drop 1 . scanl moveHead zero . concatMap expandMove
 
 -- drag the tail position towards the head position
 dragTail :: Point2 -> Point2 -> Point2
@@ -63,7 +63,7 @@ tests1 = [(testInput, 13)]
 
 -- The head drags the first part of the tail, which drags the 2nd, and so on.
 dragTails :: [Point2] -> Point2 -> [Point2]
-dragTails tps hp = tail (scanl (flip dragTail) hp tps)
+dragTails tps hp = drop 1 (scanl (flip dragTail) hp tps)
 
 solve2 :: Input -> Int
 solve2 =

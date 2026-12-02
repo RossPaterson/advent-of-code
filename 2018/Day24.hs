@@ -50,9 +50,9 @@ parse s = case paragraphs s of
     [p1, p2] ->
         State {
             immuneSystem =
-                makeArmy (map (runParser unit_group) (tail (lines p1))),
+                makeArmy (map (runParser unit_group) (drop 1 (lines p1))),
             infection =
-                makeArmy (map (runParser unit_group) (tail (lines p2)))
+                makeArmy (map (runParser unit_group) (drop 1 (lines p2)))
         }
     _ -> error "bad input"
   where

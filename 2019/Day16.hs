@@ -19,7 +19,7 @@ lastDigit n
 
 applyPattern :: Int -> [Int] -> Int
 applyPattern n xs =
-    lastDigit $ sum $ zipWith (*) (tail (cycle p)) xs
+    lastDigit $ sum $ zipWith (*) (drop 1 (cycle p)) xs
   where
     p = concat [replicate n v | v <- [0, 1, 0, -1]]
 

@@ -30,7 +30,7 @@ list_reflections :: (Eq a) => [a] -> [Int]
 list_reflections xs =
     [length rev_front |
         -- all non-trivial splits of the list
-        (rev_front, back) <- init (tail (zip (rev_inits xs) (tails xs))),
+        (rev_front, back) <- init (drop 1 (zip (rev_inits xs) (tails xs))),
         and (zipWith (==) rev_front back)]
 
 -- map reverse . inits

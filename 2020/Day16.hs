@@ -32,7 +32,7 @@ parse s = case map lines (paragraphs s) of
         Input {
             field_rules = map (runParser rule) p1,
             your_ticket = runParser ticket (p2!!1),
-            others = map (runParser ticket) (tail p3)
+            others = map (runParser ticket) (drop 1 p3)
         }
     _ -> error "bad input"
   where

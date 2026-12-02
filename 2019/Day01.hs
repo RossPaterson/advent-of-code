@@ -23,7 +23,7 @@ tests1 = [(12, 2), (14, 2), (1969, 654), (100756, 33583)]
 -- Part Two
 
 all_fuel :: Int -> Int
-all_fuel = sum . takeWhile (>0) . tail . iterate fuel
+all_fuel = sum . takeWhile (>0) . drop 1 . iterate fuel
 
 solve2 :: Input -> Int
 solve2 = sum . map all_fuel

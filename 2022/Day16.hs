@@ -53,7 +53,7 @@ valveGraph vs =
     flow = flowRates vs
     sources = start : Map.keys flow
     out_edges source = Map.fromList [(target, dist) |
-        (dist, targets) <- tail $ zip [1..] $ bfs (exits . (vs !)) [source],
+        (dist, targets) <- drop 1 $ zip [1..] $ bfs (exits . (vs !)) [source],
         target <- targets, Map.member target flow]
 
 -- The maximum flow of all possible tours of working valves within

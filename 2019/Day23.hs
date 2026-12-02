@@ -96,7 +96,7 @@ monitor s = (Nothing, s)
 
 -- immediately repeated values in the list
 dups :: Eq a => [a] -> [a]
-dups xs = [x1 | (x1, x2) <- zip xs (tail xs), x1 == x2]
+dups xs = [x1 | (x1, x2) <- zip xs (drop 1 xs), x1 == x2]
 
 solve2 :: Input -> Int
 solve2 =

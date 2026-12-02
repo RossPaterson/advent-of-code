@@ -45,7 +45,7 @@ firstMarker'' w xs =
     -- that are different from it?
     all_big diffs = all (>= w) (zipWith (+) [1..] diffs)
     -- for each x, min of w-1 and number of consecutive different elements
-    diff_counts = map diff_followers (tail (windows w xs))
+    diff_counts = map diff_followers (drop 1 (windows w xs))
     diff_followers [] = error "diff_followers []"
     diff_followers (y:ys) = length (takeWhile (/= y) ys)
 

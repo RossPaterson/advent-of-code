@@ -14,7 +14,7 @@ showRow bs = [if b then '^' else '.' | b <- bs]
 
 -- the rules are equivalent to trap <=> left /= right
 nextRow :: Row -> Row
-nextRow r = zipWith (/=) (tail r ++ [False]) (False:r)
+nextRow r = zipWith (/=) (drop 1 r ++ [False]) (False:r)
 
 numSafe :: [Row] -> Int
 numSafe = sum . map (length . filter not)

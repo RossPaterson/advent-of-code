@@ -149,7 +149,7 @@ step v s = State {
 
 -- List of states from the start (not included) to the goal (included)
 travel :: Valley -> Blizzards -> Position -> Position -> [State]
-travel v bs p_start p_goal = tail front ++ [final]
+travel v bs p_start p_goal = drop 1 front ++ [final]
   where
     finished s = Set.member p_goal (locations s)
     (front, final:_) =

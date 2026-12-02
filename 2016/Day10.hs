@@ -69,7 +69,7 @@ distribute instrs s =
 distr :: Bot -> Output -> Output -> State -> State
 distr b ol oh s =
     send low ol $ send high oh $ s {
-        bot = Map.adjust (init . tail) b (bot s),
+        bot = Map.adjust (init . drop 1) b (bot s),
         history = Action b low ol high oh:history s }
   where
     bot_vals = bot s!b

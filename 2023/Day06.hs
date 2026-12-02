@@ -9,9 +9,9 @@ type Input = [Race]
 type Race = (Int, Int)
 
 parse :: String -> Input
-parse s = zip (head ls) (head (tail ls))
+parse s = zip (head ls) (head (drop 1 ls))
   where
-    ls = map (map read . tail . words) (lines s)
+    ls = map (map read . drop 1 . words) (lines s)
 
 -- Part One
 
@@ -39,7 +39,7 @@ tests1 = [(testInput, 288)]
 
 -- This time it's just two numbers
 parse2 :: String -> Race
-parse2 s = (head ls, head (tail ls))
+parse2 s = (head ls, head (drop 1 ls))
   where
     ls = map (read . filter isDigit) (lines s)
 

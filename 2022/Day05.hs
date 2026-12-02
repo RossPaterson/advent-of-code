@@ -22,7 +22,7 @@ parse s = case paragraphs s of
         moves = map (runParser move) (lines moves_s)
     _ -> error "bad input"
   where
-    row = map head . takes 4 . tail
+    row = map head . takes 4 . drop 1
     move =
         Move <$ string "move " <*> nat <* string " from " <*>
             nat <* string " to " <*> nat

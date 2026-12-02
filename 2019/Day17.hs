@@ -150,7 +150,7 @@ extendPlan (Plan ns fs) ts
         plan <- extendPlan (Plan (n:ns) fs) ts'] ++
     [plan | -- use a prefix of the remaining input as a new movement function
         length fs < 3,
-        (f, ts') <- takeWhile (validFunction . fst) (tail (splits ts)),
+        (f, ts') <- takeWhile (validFunction . fst) (drop 1 (splits ts)),
         plan <- extendPlan (Plan (length fs:ns) (fs ++ [f])) ts']
 
 imagePlans :: String -> [Plan]

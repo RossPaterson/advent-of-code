@@ -33,7 +33,7 @@ solve1 = head . filter requirements . iterate incr
 -- Part Two --
 
 solve2 :: String -> String
-solve2 = head . tail . filter requirements . iterate incr
+solve2 = head . drop 1 . filter requirements . iterate incr
 
 main :: IO ()
 main = do

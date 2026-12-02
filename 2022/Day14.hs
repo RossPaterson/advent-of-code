@@ -41,7 +41,7 @@ mkCave ps = Cave {
     rock_ps = Set.unions (map pathPoints ps)
 
 pathPoints :: Path -> Set Position
-pathPoints ps = Set.unions (zipWith segment ps (tail ps))
+pathPoints ps = Set.unions (zipWith segment ps (drop 1 ps))
 
 segment :: Position -> Position -> Set Position
 segment (Position x1 y1) (Position x2 y2)

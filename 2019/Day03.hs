@@ -30,7 +30,7 @@ parse s = case lines s of
 
 -- the points visited by a wire, in order
 wirePoints :: Wire -> [Position]
-wirePoints = tail . scanl (.+.) zero . concatMap segmentDeltas
+wirePoints = drop 1 . scanl (.+.) zero . concatMap segmentDeltas
 
 -- unit moves in a segment
 segmentDeltas :: Segment -> [Position]

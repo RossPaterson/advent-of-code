@@ -73,7 +73,7 @@ triples = triplesWith (,,)
 
 -- group adjacent triples, with a padding value for the ends
 triplesWith :: (a -> a -> a -> b) -> a -> [a] -> [b]
-triplesWith f pad xs = zipWith3 f (pad:xs) xs (tail xs ++ [pad])
+triplesWith f pad xs = zipWith3 f (pad:xs) xs (drop 1 xs ++ [pad])
 
 tests1 :: [(String, Int)]
 tests1 = [(testInput, 1147)]

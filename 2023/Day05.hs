@@ -19,7 +19,7 @@ data MapEntry = MapEntry {
     deriving (Show)
 
 parse :: String -> Input
-parse s = (runParser seeds (head paras), map mkmap (tail paras))
+parse s = (runParser seeds (head paras), map mkmap (drop 1 paras))
   where
     paras = paragraphs s
     seeds = string "seeds: " *> nat `sepBy1` space <* char '\n'

@@ -27,7 +27,7 @@ nodes m = fastNub $ concat [[src, dest] | (src, dest) <- Map.keys m]
 
 solve1 :: Input -> Int
 solve1 m =
-    minimum [sum (zipWith (getDist m) ns (tail ns)) |
+    minimum [sum (zipWith (getDist m) ns (drop 1 ns)) |
         ns <- permutations (nodes m)]
 
 testInput :: String
@@ -43,7 +43,7 @@ tests1 = [(testInput, 605)]
 
 solve2 :: Input -> Int
 solve2 m =
-    maximum [sum (zipWith (getDist m) ns (tail ns)) |
+    maximum [sum (zipWith (getDist m) ns (drop 1 ns)) |
         ns <- permutations (nodes m)]
 
 tests2 :: [(String, Int)]

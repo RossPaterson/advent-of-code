@@ -38,7 +38,7 @@ parse s = case paragraphs s of
 
 solve1 :: Input -> Int
 solve1 (vs, ws) =
-    foldr1 (.|.) [shiftL b (read (tail w)) |
+    foldr1 (.|.) [shiftL b (read (drop 1 w)) |
         (w, b) <- Map.assocs (eval vs ws), head w == 'z']
 
 eval :: Map Wire Int -> Map Wire Gate -> Map Wire Int

@@ -38,7 +38,7 @@ step bss = map (map newValue) neighbourhoods
 type Triple a = (a,a,a)
 
 threesWith :: (a -> a -> a -> b) -> [a] -> [b]
-threesWith f xs = zipWith3 f xs (tail xs) (tail (tail xs))
+threesWith f xs = zipWith3 f xs (drop 1 xs) (drop 2 xs)
 
 threes :: [a] -> [Triple a]
 threes = threesWith (,,)
@@ -62,9 +62,9 @@ test =
 
 stuckLights :: Grid Bool -> Grid Bool
 stuckLights bss =
-    endsOn (head bss) : (init (tail bss) ++ [endsOn (last bss)])
+    endsOn (head bss) : (init (drop 1 bss) ++ [endsOn (last bss)])
   where
-    endsOn bs = True : (init (tail bs) ++ [True])
+    endsOn bs = True : (init (drop 1 bs) ++ [True])
 
 history2 :: Grid Bool -> [Grid Bool]
 history2 = iterate (stuckLights . step) . stuckLights

@@ -73,7 +73,7 @@ keyGraph m starts = fmap adjacent_keys waypoint_locs
         -- but for subsequent steps we don't move past a key, and we
         -- don't return to p.
         (depth, paths) <-
-            zip [1..] ([[n] | n <- ns]:tail (bfsPaths next (p:ns))),
+            zip [1..] ([[n] | n <- ns]:drop 1 (bfsPaths next (p:ns))),
         -- each path is in reverse order, so the end point is the head
         dest:between <- paths,
         -- Is there a key at the end of the path?

@@ -74,7 +74,7 @@ data Program = Program { ip :: Int, instructions :: Map Int Instruction }
 parseProgram :: String -> Program
 parseProgram s =
     Program (runParser set_ip (head ls))
-        (Map.fromList (zip [0..] (map parseInstruction (tail ls))))
+        (Map.fromList (zip [0..] (map parseInstruction (drop 1 ls))))
   where
     set_ip = string "#ip " *> nat
     ls = lines s

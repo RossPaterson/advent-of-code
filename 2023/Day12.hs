@@ -123,7 +123,7 @@ length_separated ns = sum ns + max 0 (length ns - 1)
 
 -- contiguous sublists
 segments :: [a] -> [[a]]
-segments xs = [] : [zs | ys <- tail (inits xs), zs <- init (tails ys)]
+segments xs = [] : [zs | ys <- drop 1 (inits xs), zs <- init (tails ys)]
 
 -- the number of consistent arrangements, using dynamic programming
 -- (memoization)

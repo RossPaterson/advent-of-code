@@ -8,7 +8,7 @@ solve1 = length . filter nice
 nice :: String -> Bool
 nice s =
     length [c | c <- s, c `elem` "aeiou"] >= 3 &&
-    or (zipWith (==) s (tail s)) &&
+    or (zipWith (==) s (drop 1 s)) &&
     not (or [bad `isInfixOf` s | bad <- ["ab", "cd", "pq", "xy"]])
 
 tests :: [String]

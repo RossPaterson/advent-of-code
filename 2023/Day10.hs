@@ -97,7 +97,7 @@ step pieces (p, d) = (p', d')
 -- list of positions in the cycle.
 loop :: Pipes -> Position -> [Position]
 loop pieces start =
-    map fst (takeWhile (/= s) (tail (iterate (step pieces) s))) ++ [start]
+    map fst (takeWhile (/= s) (drop 1 (iterate (step pieces) s))) ++ [start]
   where
     s = (start, head (ends (pieces!start)))
 

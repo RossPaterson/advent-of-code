@@ -14,7 +14,7 @@ parse = map read . lines
 
 -- number of times an element is less than the immediately following element
 increases :: (Ord a) => [a] -> Int
-increases vs = length $ filter id $ zipWith (<) vs (tail vs)
+increases vs = length $ filter id $ zipWith (<) vs (drop 1 vs)
 
 solve1 :: Input -> Int
 solve1 = increases

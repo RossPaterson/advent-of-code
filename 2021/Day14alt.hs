@@ -26,7 +26,7 @@ parse s = (head (lines template), map (runParser rule) (lines rules))
 
 -- pairs of adjacent elements
 pairs :: [a] -> [(a, a)]
-pairs xs = zip xs (tail xs)
+pairs xs = zip xs (drop 1 xs)
 
 -- we will record the number of occurrences of each pair after n iterations
 type Bag a = Map a Int

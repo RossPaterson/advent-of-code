@@ -18,7 +18,7 @@ parse s = case paragraphs s of
     [p1, p2] -> (numbers p1, numbers p2)
     _ -> error "bad input"
   where
-    numbers = Seq.fromList . map read . tail . lines
+    numbers = Seq.fromList . map read . drop 1 . lines
 
 -- Part One
 

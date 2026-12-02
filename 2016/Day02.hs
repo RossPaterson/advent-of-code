@@ -48,7 +48,7 @@ addLine :: Position -> Line -> Position
 addLine = foldl move
 
 solve1 :: Input -> String
-solve1 = map code . tail . scanl addLine start
+solve1 = map code . drop 1 . scanl addLine start
 
 testInput :: String
 testInput =
@@ -92,7 +92,7 @@ addLine2 :: Position -> Line -> Position
 addLine2 = foldl move2
 
 solve2 :: Input -> String
-solve2 = map code2 . tail . scanl addLine2 start2
+solve2 = map code2 . drop 1 . scanl addLine2 start2
 
 tests2 :: [(String, String)]
 tests2 = [(testInput, "5DB3")]

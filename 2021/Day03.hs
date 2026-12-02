@@ -55,7 +55,7 @@ select2 :: Eq a => ([a] -> a) -> [[a]] -> [a]
 select2 _ [] = error "empty"
 select2 _ [x] = x
 select2 criterion xs =
-    c:select2 criterion (map tail (filter ((== c) . head) xs))
+    c:select2 criterion (map (drop 1) (filter ((== c) . head) xs))
   where
     c = criterion (map head xs)
 

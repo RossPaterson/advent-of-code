@@ -252,7 +252,7 @@ getImage = glueTiles . map (map (removeBorder . snd)) . arrangeTiles
 
 -- remove the border from a grid
 removeBorder :: Grid a -> Grid a
-removeBorder = map (init . tail) . init . tail
+removeBorder = map (init . drop 1) . init . drop 1
 
 -- glue together a grid of grids
 glueTiles :: Grid (Grid a) -> Grid a

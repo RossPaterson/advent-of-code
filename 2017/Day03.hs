@@ -52,7 +52,7 @@ coords' = iterate next zero
 -- OEIS A141481
 values :: [Int]
 values =
-    1:snd (mapAccumL addNeighbours (Map.singleton (coord 1) 1) (tail coords))
+    1:snd (mapAccumL addNeighbours (Map.singleton (coord 1) 1) (drop 1 coords))
 
 addNeighbours :: Map Position Int -> Position -> (Map Position Int, Int)
 addNeighbours m p = (Map.insert p v m, v)

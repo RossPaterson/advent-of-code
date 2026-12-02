@@ -87,7 +87,7 @@ burst1 = burst newState1 turn1
 -- number of new infections in a sequence of states
 infections :: [State] -> Int
 infections ss =
-    length [s' | (s, s') <- zip ss (tail ss),
+    length [s' | (s, s') <- zip ss (drop 1 ss),
         let pos = position s,
         get pos (states s) /= Infected,
         get pos (states s') == Infected]

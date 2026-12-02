@@ -78,7 +78,7 @@ initState ps = (ps, initDirss)
 oneRound :: State -> Maybe State
 oneRound (ps, dirss) = do
     ps' <- move ps dirss
-    return (ps', tail dirss ++ [head dirss])
+    return (ps', drop 1 dirss ++ [head dirss])
 
 -- list of states from start until no change
 states :: Set Position -> [State]

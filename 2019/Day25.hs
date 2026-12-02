@@ -72,7 +72,7 @@ quotes s = case dropWhile (/= '"') s of
 -- a success message from the PSF, followed by a message with the password.
 solve1 :: Input -> String
 solve1 mem =
-    head $ tail $ dropWhile ("Alert!" `isPrefixOf`) $ quotes $
+    head $ drop 1 $ dropWhile ("Alert!" `isPrefixOf`) $ quotes $
         map fromValue . streamFunction mem . map toValue $ unlines $ script
 
 -- there is no Part Two on Day 25
