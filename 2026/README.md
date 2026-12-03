@@ -10,3 +10,13 @@ More list manipulation, but a step up from the previous day, with a
 few abstraction steps yielding efficient implementations of both parts
 (though a direct implementation of the description would probably have
 been feasible).
+
+As pointed out on Reddit, a near-trivial implementation solves the second
+part when all colours are present (as in the puzzle input, but not all
+the examples).
+
+## [Day 3: Foggy Forest](https://adventofcode.com/2026/day/3)
+
+This puzzle was a neat little bit of two-dimensional geometry.  There are
+faster approaches, particularly for the second part, but a naive exhaustive
+search was fast enough.
