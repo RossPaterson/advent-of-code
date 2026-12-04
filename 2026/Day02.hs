@@ -16,8 +16,11 @@ data Colour = Red | Orange | Yellow | Green | Blue | Violet
 colours :: String
 colours = "roygbv"
 
+parseColour :: Char -> Maybe Colour
+parseColour c = fmap toEnum (elemIndex c colours)
+
 parse :: String -> Input
-parse s = [toEnum i | c <- s, i <- maybeToList (elemIndex c colours)]
+parse = mapMaybe parseColour
 
 -- Part One
 
