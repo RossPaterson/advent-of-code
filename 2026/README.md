@@ -20,3 +20,8 @@ the examples).
 This puzzle was a neat little bit of two-dimensional geometry.  There are
 faster approaches, particularly for the second part, but a naive exhaustive
 search was fast enough.
+
+## [Day 4: Perilous Pier](https://adventofcode.com/2026/day/4)
+
+This puzzle could be solved with a neat combination of list operations.
+The second part is a trivial variation on the first.
