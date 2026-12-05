@@ -23,5 +23,11 @@ search was fast enough.
 
 ## [Day 4: Perilous Pier](https://adventofcode.com/2026/day/4)
 
-This puzzle could be solved with a neat combination of list operations.
-The second part is a trivial variation on the first.
+This puzzle could be solved with a neat combination of bulk list
+operations.  The second part is a trivial variation on the first.
+
+## [Day 5: Rhythmic Factory](https://adventofcode.com/2026/day/5)
+
+After a bit of tedious parsing and recipe-following, this reduces to a
+graph traversal.  With that view, the second part is a minor variation
+on the first.
