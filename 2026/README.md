@@ -31,3 +31,10 @@ operations.  The second part is a trivial variation on the first.
 After a bit of tedious parsing and recipe-following, this reduces to a
 graph traversal.  With that view, the second part is a minor variation
 on the first.
+
+## [Day 6: Obscured Airfield](https://adventofcode.com/2026/day/6)
+
+This was the most difficult so far, a novel puzzle in which the input
+describes an undirected graph representing a grid.  It is possible to do
+the first part directly on the graph, but the second requires unravelling
+the grid.  A wide variety of approaches can be used.
