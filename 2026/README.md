@@ -35,6 +35,10 @@ on the first.
 ## [Day 6: Obscured Airfield](https://adventofcode.com/2026/day/6)
 
 This was the most difficult so far, a novel puzzle in which the input
-describes an undirected graph representing a grid.  It is possible to do
-the first part directly on the graph, but the second requires unravelling
-the grid.  A wide variety of approaches can be used.
+describes an undirected graph representing a grid.  It is possible to
+do the first part directly on the graph, but the second seems to require
+the unravelling of the grid suggested in the description.  A wide variety
+of approaches can be used.
+
+As pointed out on Reddit, it is also possible to solve the second part
+directly on the graph, with a bit of Manhattan geometry.
