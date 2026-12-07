@@ -43,34 +43,25 @@ isCorner g n = length (g!n) == 2
 
 -- positions in the rectangular grid that the graph is assumed to define
 positions :: Map Node [Node] -> Map Node Position
-positions g = Map.intersectionWith Position xs ys
+positions g = Map.intersectionWith position dist1 dist2
   where
-    -- pick an arbitrary corner as the origin
-    cornerO = head (filter (isCorner g) (Map.keys g))
-    -- find the two nearest corners
-    [_, cornerX, cornerY, _] =
-        filter (isCorner g) $ concat $ bfs (g!) [cornerO]
+    -- pick an arbitrary corner
+    corner1 = head (filter (isCorner g) (Map.keys g))
+    -- find the nearest corner to that one
+    [_, corner2, _, _] = filter (isCorner g) $ concat $ bfs (g!) [corner1]
     -- distances from each of these corners
-    distO = distFrom g [cornerO]
-    distX = distFrom g [cornerX]
-    distY = distFrom g [cornerY]
-    -- The edge between two adjacent corners is the shortest path between them.
-    -- The x- and y-coordinates are distances from the respective edges.
-    ys = distFrom g (onShortestPath distO distX)
-    xs = distFrom g (onShortestPath distO distY)
+    dist1 = distFrom g [corner1]
+    dist2 = distFrom g [corner2]
+
+-- position from the distances to two adjacent corners
+position :: Int -> Int -> Position
+position d1 d2 = Position ((d1 - d2) `div` 2) ((d1 + d2) `div` 2)
 
 -- shortest distance from any of the nodes in the start list
 distFrom :: Map Node [Node] -> [Node] -> Map Node Int
 distFrom g starts =
     Map.fromList [(n, d) |
         (d, ns) <- zip [0..] $ bfs (g!) starts, n <- ns]
-
--- nodes whose distances have the least sum
-onShortestPath :: (Ord a) => Map a Int -> Map a Int -> [a]
-onShortestPath dist1 dist2 = [k | (k, d) <- Map.assocs dist12, d == min_d]
-  where
-    dist12 = Map.intersectionWith (+) dist1 dist2
-    min_d = minimum dist12
 
 solve1 :: Input -> Int
 solve1 = middle . reverseMap . positions . edges
