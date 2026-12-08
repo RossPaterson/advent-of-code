@@ -127,7 +127,7 @@ instance NormedSpace Int where
 -- | Point in 2-dimensional display space: x increases to the right,
 -- y downwards
 data Position = Position !Int !Int
-    deriving (Eq, Ord, Show)
+    deriving (Eq, Ord, Read, Show)
 
 -- | `norm` is the Manhattan norm
 instance NormedSpace Position where
@@ -183,7 +183,7 @@ showGrid def m
 
 -- | Cartesian coordinate in 2-dimensional space
 data Point2 = Point2 !Int !Int
-    deriving (Eq, Ord, Show)
+    deriving (Eq, Ord, Read, Show)
 
 -- | `norm` is the Manhattan norm
 instance NormedSpace Point2 where
@@ -232,7 +232,7 @@ polygonArea2 (p:ps) = -- shoelace formula
 
 -- | Cartesian coordinate in 3-dimensional space
 data Point3 = Point3 !Int !Int !Int
-    deriving (Eq, Ord, Show)
+    deriving (Eq, Ord, Read, Show)
 
 -- | `norm` is the Manhattan norm
 instance NormedSpace Point3 where
@@ -261,7 +261,7 @@ cross (Point3 x1 y1 z1) (Point3 x2 y2 z2) =
 
 -- | Cartesian coordinate in 4-dimensional space
 data Point4 = Point4 !Int !Int !Int !Int
-    deriving (Eq, Ord, Show)
+    deriving (Eq, Ord, Read, Show)
 
 -- | `norm` is the Manhattan norm
 instance NormedSpace Point4 where
@@ -296,7 +296,7 @@ instance InnerProduct Point4 where
 -- * @'HexCoord' 0 1@ is that vector rotated 60 degrees counterclockwise.
 --
 data HexCoord = HexCoord !Int !Int
-    deriving (Eq, Ord, Show)
+    deriving (Eq, Ord, Read, Show)
 
 -- | `norm` is distance in the trangular lattice
 instance NormedSpace HexCoord where
@@ -337,7 +337,7 @@ instance Planar HexCoord where
 -- | Point in a diagonal grid.
 -- The first component is up and right; the second is down and right.
 data Diagonal = Diagonal !Int !Int
-    deriving (Eq, Ord, Show)
+    deriving (Eq, Ord, Read, Show)
 
 -- | `norm` is distance in the lattice
 instance NormedSpace Diagonal where
@@ -367,7 +367,7 @@ positionToDiagonal (Position x y) = Diagonal (x-y) (x+y)
 data DiagonalPosition
     = At Position -- ^ at the position
     | DownRight Position -- ^ helf a step down and right from the position
-    deriving (Eq, Ord, Show)
+    deriving (Eq, Ord, Read, Show)
 
 -- | A 'Position' near the point
 diagonalPosition :: Diagonal -> DiagonalPosition
@@ -390,7 +390,7 @@ glb a b = composeVector (zipWith min (vectorComponents a) (vectorComponents b))
 
 -- | Non-empty axis-aligned box
 data AABox a = AABox !a !a -- invariant: @lo `leq` hi@
-    deriving (Eq, Ord, Show)
+    deriving (Eq, Ord, Read, Show)
 
 -- | smallest axis-aligned bounding box containing both boxes
 instance (NormedSpace a) => Semigroup (AABox a) where

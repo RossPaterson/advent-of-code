@@ -7,7 +7,7 @@ import Data.List (transpose)
 
 -- | Arbitrary-sized matrices.
 newtype Matrix a = Matrix [[a]] -- ^ list of rows
-    deriving (Eq, Show)
+    deriving (Eq, Read, Show)
 
 instance Functor Matrix where
     fmap f (Matrix as) = Matrix (fmap (fmap f) as)
