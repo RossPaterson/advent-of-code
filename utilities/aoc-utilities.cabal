@@ -26,6 +26,7 @@ library
     Data.SmallPermutation
     Geometry
     Graph
+    LinearSystem
     MD5
     Matrix
     Number
