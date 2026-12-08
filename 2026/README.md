@@ -42,3 +42,15 @@ of approaches can be used.
 
 As pointed out on Reddit, it is also possible to solve the second part
 directly on the graph, with a bit of Manhattan geometry.
+
+## [Day 7: Lava Flows](https://adventofcode.com/2026/day/7)
+
+This was the hardest puzzle so far this year.  The description suggests
+treating the instructions as unidirectional definitions, but this fails
+for the second part.
+
+## [Day 8: Word Pass](https://adventofcode.com/2026/day/8)
+
+The first part is fairly straightforward and sets the scene, but the same
+approach will obviously be infeasible for the second part.  Some fiddly
+calculation is required, but yields a very fast solution.
