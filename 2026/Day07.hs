@@ -72,7 +72,9 @@ tests1 = [(testInput, "10185,13797")]
 
 -- Part two requires a linear solver
 positions2 :: [Clue] -> Map Name Position
-positions2 = Map.map dividePos . fst . reduceLinearSystem . map equation
+positions2 clues = case reduceLinearSystem (map equation clues) of
+    Nothing -> error "inconsistent system"
+    Just (m, _) -> Map.map dividePos m
 
 equation :: Clue -> Equation Name Position
 equation (Absolute n p) =
