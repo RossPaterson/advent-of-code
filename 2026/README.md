@@ -54,3 +54,9 @@ for the second part.
 The first part is fairly straightforward and sets the scene, but the same
 approach will obviously be infeasible for the second part.  Some fiddly
 calculation is required, but yields a very fast solution.
+
+## [Day 9: Peaceful Parlor](https://adventofcode.com/2026/day/9)
+
+This inference problem was quite a challenge.  The first part can be done
+by implementing the two inference rules given in the description, but the
+second requires the discovery and implementation of a third rule.
