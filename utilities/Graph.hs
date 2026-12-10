@@ -11,10 +11,11 @@ module Graph (
     scc,
     components,
     maximalCliques,
-    -- * Single-source shortest paths
+    -- * Shortest paths
     -- | Neighbours of a node are given by a function, so these operations
     -- can be used on infinite graphs.
     bfs, bfsPaths, shortestPaths,
+    shortestDistance,
     -- * Drawing graphs with Graphviz
     directedGV, undirectedGV,
     ) where
@@ -203,12 +204,18 @@ bfsPaths f =
       where
         (ys, seen') = new_level (Set.insert x seen) xps
 
--- | All nodes reachable from any of the start points, with shortest
--- distances, in increasing order of distance.  All edge costs must
--- be non-negative.
-shortestPaths :: Ord a => (a -> [(Int, a)]) -> [a] -> [(Int, a)]
+-- | All nodes reachable from any of the start points
+shortestPaths :: Ord a =>
+    (a -> [(Int, a)])
+        -- ^ adjacent nodes and their edge costs, which must be
+        -- non-negative.
+    -> [a] -- ^ start nodes
+    -> [(Int, a)]
+        -- ^ reachable nodes, with shortest distances, in increasing
+        -- order of distance
 shortestPaths adjacent starts = dijkstra Set.empty start_q
   where
+    -- Dijkstra's algorithm
     start_q = foldr (\ s -> PSQ.insert s 0) PSQ.empty starts
     dijkstra done psq = case PSQ.extract psq of
         Nothing -> []
@@ -219,6 +226,35 @@ shortestPaths adjacent starts = dijkstra Set.empty start_q
                     (d, child) <- adjacent n, not (Set.member child done')]
             in (dist_n, n):dijkstra done' (foldr adjust psq' children)
     adjust (p, n) psq = PSQ.insert n p psq
+
+-- | Length of the shortest path from the start to the goal, using a
+-- heuristic lower bound for better performance
+shortestDistance :: Ord a =>
+    (a -> [(Int, a)])
+        -- ^ adjacent nodes and their edge costs, which must be
+        -- non-negative.
+    -> (a -> Int)
+        -- ^ lower bound on the shortest path to the goal, equal to zero
+        -- only at the goal, and consistent with the adjacency function,
+        -- i.e. if @(d, n')@ is adjacent to @n@, then @lb n <= lb n' + d@.
+    -> a -- ^ start node
+    -> Int
+        -- ^ length of the shortest path from the start to a node for
+        -- which @lb@ is zero
+shortestDistance adjacent lower_bound start =
+    shifted_dist + lower_bound start
+  where
+    -- The above properties mean we can simulate A* with Dijkstra's
+    -- algorithm by using lower_bound to shift edge costs and adding
+    -- lower_bound start to the final distance to compensate.
+    shifted_dist =
+        fst $ head $ dropWhile ((/= 0) . lower_bound . snd) $
+            shortestPaths (shiftWith lower_bound adjacent) [start]
+
+-- Shift a neighbour function by a lowerbound, to bias the search in
+-- the direction of the goal.
+shiftWith :: (a -> Int) -> (a -> [(Int, a)]) -> a -> [(Int, a)]
+shiftWith lb edges n = [(d + lb n' - lb n, n') | (d, n') <- edges n]
 
 -- | Convert graph to Graphviz directed graph format for drawing.
 -- Each pair of node names, representing a directed edge, has an attached

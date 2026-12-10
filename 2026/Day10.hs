@@ -112,24 +112,6 @@ broadcast paths delta p
   where
     p' = p .+. delta
 
--- Length of the shortest path from the start to the goal, assuming that
--- lower_bound is a consistent lower bound on the distance to the goal,
--- and is also zero only at the goal.  This means we can simulate A*
--- with Dijkstra's algorithm by using lower_bound to shift edge costs
--- and adding lower_bound start to the final distance to compensate.
-shortestDistance :: Ord a => (a -> [(Int, a)]) -> (a -> Int) -> a -> Int
-shortestDistance adjacent lower_bound start =
-    shifted_dist + lower_bound start
-  where
-    shifted_dist =
-        fst $ head $ dropWhile ((/= 0) . lower_bound . snd) $
-            shortestPaths (shiftWith lower_bound adjacent) [start]
-
--- shift a neighbour function by a lowerbound, to bias the search in
--- the direction of the goal
-shiftWith :: (a -> Int) -> (a -> [(Int, a)]) -> a -> [(Int, a)]
-shiftWith lb edges n = [(d + lb n' - lb n, n') | (d, n') <- edges n]
-
 solve2 :: Input -> Int
 solve2 = product . map moveAllTogether
 
