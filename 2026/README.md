@@ -60,3 +60,11 @@ calculation is required, but yields a very fast solution.
 This inference problem was quite a challenge.  The first part can be done
 by implementing the two inference rules given in the description, but the
 second requires the discovery and implementation of a third rule.
+
+## [Day 10: Icy Expanse](https://adventofcode.com/2026/day/10)
+
+The first part is a routine maze solver.  Adapting that idea to the
+second part yields an implementation that works for test input, but
+is infeasible on the huge actual input.  A standard pathfinding
+algorithm is needed.  A simple heuristic gives an example in a few
+minutes.  An improved one cuts that to seconds.
