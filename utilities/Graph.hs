@@ -205,7 +205,7 @@ bfsPaths f =
 
 -- | All nodes reachable from any of the start points, with shortest
 -- distances, in increasing order of distance.  All edge costs must
--- be positive.
+-- be non-negative.
 shortestPaths :: Ord a => (a -> [(Int, a)]) -> [a] -> [(Int, a)]
 shortestPaths adjacent starts = dijkstra Set.empty start_q
   where
