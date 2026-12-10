@@ -63,6 +63,9 @@ second requires the discovery and implementation of a third rule.
 
 ## [Day 10: Icy Expanse](https://adventofcode.com/2026/day/10)
 
+The description does not state a simplifying important property that is
+shared by the sample and actual inputs, and even contains a red herring.
+
 The first part is a routine maze solver.  Adapting that idea to the
 second part yields an implementation that works for test input, but
 is infeasible on the huge actual input.  A standard pathfinding
