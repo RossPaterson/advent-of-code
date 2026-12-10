@@ -1,14 +1,16 @@
 module Main where
 
+import LinearSystem
 import Parser
 import Utilities
-import Control.Applicative (some, (<|>))
-import Data.List (subsequences, unfoldr)
-import Data.Maybe (mapMaybe)
-import Data.Map (Map)
-import qualified Data.Map as Map
 import Data.CompactSet (Set)
 import qualified Data.CompactSet as Set
+
+import Control.Applicative (some, (<|>))
+import Data.List (maximumBy, subsequences)
+import Data.Ord (comparing)
+import Data.Map (Map)
+import qualified Data.Map as Map
 
 -- Input processing
 
@@ -63,15 +65,8 @@ tests1 = [(testInput, 7)]
 solve2 :: Input -> Int
 solve2 = sum . map (minimalSolution . linearSystem)
 
-minimalSolution :: LinearSystem -> Int
+minimalSolution :: LinearSystem Variable Int -> Int
 minimalSolution = minimum . map sum . solveLinearSystem
-
--- a system of linear equations
-type LinearSystem = [Constraint]
-
--- a constraint in the form of a linear equation
--- invariant: the map is non-empty and all coefficients are non-zero
-type Constraint = (Int, Map Variable Int)
 
 -- a variable in this system corresponds to the number of presses of a
 -- particular button in the original problem
@@ -83,89 +78,60 @@ variables = ['A'..'Z']
 -- The initial linear system has a constraint on button presses for each
 -- slot, with all coefficients either 1 (if the button contributes the
 -- a slot) or 0.
-linearSystem :: Machine -> LinearSystem
+linearSystem :: Machine -> LinearSystem Variable Int
 linearSystem (_, bs, levels) =
-    [(t, Map.fromList [(v, 1) | (v, b) <- zip variables bs, Set.member n b]) |
+    [Map.fromList [(v, 1) | (v, b) <- zip variables bs, Set.member n b] :=: t |
         (n, t) <- Map.assocs levels]
 
 -- All possible non-negative solutions of the linear system
-solveLinearSystem :: LinearSystem -> [Map Variable Int]
-solveLinearSystem cs =
-    solveConstraints (upperBound cs) (reverse (echelonForm cs)) Map.empty
+solveLinearSystem :: LinearSystem Variable Int -> [Map Variable Int]
+solveLinearSystem cs = solveBounded (upperBound cs) cs
 
--- maximum possible value for each variable
-upperBound :: LinearSystem -> Map Variable Int
+-- maximum possible value for each variable:
+-- Since all original equations have the form v1 + ... + vn = c
+-- and variables have non-negative values, we know vi <= c.
+upperBound :: LinearSystem Variable Int -> Map Variable Int
 upperBound cs =
-    Map.fromListWith min [(v, t) | (t, vs) <- cs, v <- Map.keys vs]
+    Map.fromListWith min [(v, c) | vs :=: c <- cs, v <- Map.keys vs]
 
--- Convert the linear system to an equivalent (unreduced) row echelon
--- form using an integer version of Gaussian elimination.
-echelonForm :: LinearSystem -> LinearSystem
-echelonForm = unfoldr elimVariable
+-- Reduce a linear system as much as possible and check that the values are
+-- non-negative integers.  If there are unsolved equations, substitute each
+-- possible value of the most commonly occurring variable and reduce again.
+solveBounded ::
+    Map Variable Int -> LinearSystem Variable Int -> [Map Variable Int]
+solveBounded bounds eqns =
+    case reduceLinearSystemNonNeg eqns of
+        Nothing -> []
+        Just (vs, unsolved_eqns)
+          | null unsolved_eqns -> [vs]
+          | otherwise ->
+            [Map.union vs vs' |
+                n <- [0..Map.findWithDefault 0 v bounds],
+                vs' <- solveBounded bounds ((lhs :=: n):unsolved_eqns)]
+              where
+                v = mostCommonVar unsolved_eqns
+                lhs = Map.singleton v 1
 
--- Eliminate a variable constrained by the first equation from all
--- following constraints, removing any constraints that become trivial.
-elimVariable :: LinearSystem -> Maybe (Constraint, LinearSystem)
-elimVariable [] = Nothing
-elimVariable (c:cs) = Just (c, mapMaybe (eliminate c) cs)
+-- Reduce a linear system, requiring non-negative integral solutions
+reduceLinearSystemNonNeg :: LinearSystem Variable Int ->
+    Maybe (Map Variable Int, LinearSystem Variable Int)
+reduceLinearSystemNonNeg eqns = do
+    (vs, unsolved_eqns) <- reduceLinearSystem eqns
+    nonneg_vs <- traverse divideNonNegative vs
+    return (nonneg_vs, unsolved_eqns)
 
--- Form a linear combination of the two constraints that has a zero
--- coefficient for a selected variable (the pivot) that is constrained
--- by the first equation.
-eliminate :: Constraint -> Constraint -> Maybe Constraint
-eliminate p@(_, pm) c@(_, cm)
-  | cv == 0 = Just c
-  | otherwise =
-    addConstraint
-        (scaleConstraint (pv `div` f) c)
-        (scaleConstraint (- cv `div` f) p)
-  where
-    -- choose any variable with a non-zero coefficient as the pivot
-    (v, pv) = Map.findMin pm
-    cv = Map.findWithDefault 0 v cm
-    f = gcd pv cv
+-- Check that the numbers divide evenly and produce a non-negative result
+divideNonNegative :: (Int, Int) -> Maybe Int
+divideNonNegative (a, d) = case divMod a d of
+    (q, r)
+      | r == 0 && q >= 0 -> Just q
+      | otherwise -> Nothing
 
-scaleConstraint :: Int -> Constraint -> Constraint
-scaleConstraint n (t, m) = (n*t, Map.map (n*) m)
-
-addConstraint :: Constraint -> Constraint -> Maybe Constraint
-addConstraint (t1, m1) (t2, m2)
-  | Map.null m = Nothing
-  | otherwise = Just (t1+t2, m)
-  where
-    m = Map.filter (/= 0) (Map.unionWith (+) m1 m2)
-
--- Given a linear system in reversed echelon form, find possible values
--- for the variables it contains.
-solveConstraints ::
-    Map Variable Int -> LinearSystem -> Map Variable Int -> [Map Variable Int]
-solveConstraints _ [] m = [m]
-solveConstraints bounds (c:cs) m =
-    concatMap (solveConstraints bounds cs) $
-        solveConstraint bounds t (Map.assocs vs) m
-  where
-    (t, vs) = substitute m c
-
--- Apply a partial substitution to a constraint
-substitute :: Map Variable Int -> Constraint -> Constraint
-substitute s (t, vs) =
-    (t - sum (Map.intersectionWith (*) vs s), Map.difference vs s)
-
--- Generate possible values for each variable in the linear equation.
-solveConstraint ::
-    Map Variable Int -> Int -> [(Variable, Int)] ->
-        Map Variable Int -> [Map Variable Int]
-solveConstraint _ _ [] _ = error "unused solveConstraint case"
--- The last variable has at most one possible value.
-solveConstraint _ t [(v, a)] m =
-    [Map.insert v n m | t `mod` a == 0 && n >= 0]
-  where
-    n = t `div` a
--- Other variables range up to their bounds from the original system.
-solveConstraint bounds t ((v, a):vas) m =
-    [m' |
-        n <- [0..Map.findWithDefault 0 v bounds],
-        m' <- solveConstraint bounds (t - n*a) vas (Map.insert v n m)]
+-- The most commonly occurring variable in a non-empty set of equations
+mostCommonVar :: LinearSystem Variable a -> Variable
+mostCommonVar eqns =
+    fst $ maximumBy (comparing snd) $ Map.assocs $
+        Map.unionsWith (+) [Map.map (const (1::Int)) lhs | lhs :=: _ <- eqns]
 
 tests2 :: [(String, Int)]
 tests2 = [(testInput, 33)]
