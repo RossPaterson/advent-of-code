@@ -71,3 +71,12 @@ second part yields an implementation that works for test input, but
 is infeasible on the huge actual input.  A standard pathfinding
 algorithm is needed.  A simple heuristic gives an example in a few
 minutes.  An improved one cuts that to seconds.
+
+## [Day 11: Sprawling Warehouse](https://adventofcode.com/2026/day/11)
+
+The first part is fairly straighforward and sets the scene.  For the second
+part we have to reverse the computation.  A direct implementation works
+for the test input, but will clearly be infeasible on the puzzle input,
+which has more than 80 branchings.  The puzzle input must have special
+behaviour that will simplify things, and monitoring the simple reverse
+implementation reveals what it is.
